@@ -10,7 +10,6 @@
 void sgc_show_string(sgc_display_t *disp, sgc_int_t x, sgc_int_t y,
                      const char *str, sgc_int_t length, sgc_align_t align,
                      sgc_dir_t dir, sgc_color_t color) {
-    sgc_check_param(disp);
     sgc_int_t i;
     sgc_int_t fontwidth = 8;
     sgc_int_t fontheight = 16;

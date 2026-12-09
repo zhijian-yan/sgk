@@ -6,7 +6,6 @@
 
 void sgc_draw_point(sgc_display_t *disp, sgc_int_t x, sgc_int_t y,
                     sgc_color_t color) {
-    sgc_check_param(disp);
     sgc_logical_offset(x, y);
     if (!sgc_area_intersects(&disp->clip_area, x, y, x, y))
         return;
@@ -16,7 +15,6 @@ void sgc_draw_point(sgc_display_t *disp, sgc_int_t x, sgc_int_t y,
 
 void sgc_draw_hline(sgc_display_t *disp, sgc_int_t x, sgc_int_t y,
                     sgc_int_t len, sgc_color_t color) {
-    sgc_check_param(disp);
     sgc_logical_offset(x, y);
     if (y < disp->clip_area.top || y > disp->clip_area.bottom)
         return;
@@ -29,7 +27,6 @@ void sgc_draw_hline(sgc_display_t *disp, sgc_int_t x, sgc_int_t y,
 
 void sgc_draw_vline(sgc_display_t *disp, sgc_int_t x, sgc_int_t y,
                     sgc_int_t len, sgc_color_t color) {
-    sgc_check_param(disp);
     sgc_logical_offset(x, y);
     if (x < disp->clip_area.left || x > disp->clip_area.right)
         return;
@@ -42,7 +39,6 @@ void sgc_draw_vline(sgc_display_t *disp, sgc_int_t x, sgc_int_t y,
 
 void sgc_draw_line(sgc_display_t *disp, sgc_int_t x0, sgc_int_t y0,
                    sgc_int_t x1, sgc_int_t y1, sgc_color_t color) {
-    sgc_check_param(disp);
     sgc_int_t dx, dy, sx, sy, err;
     dx = x1 - x0;
     dy = y1 - y0;

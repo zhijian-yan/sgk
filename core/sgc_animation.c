@@ -17,9 +17,6 @@
 void sgc_animation_init(sgc_animation_t *anim, sgc_widget_t *widget,
                         sgc_int_t *var, sgc_animation_play_t play,
                         sgc_animation_cb_t cb) {
-    sgc_check_param(anim);
-    sgc_check_param(var);
-    sgc_check_param(play);
     memset(anim, 0, sizeof(sgc_animation_t));
     sgc_init_list_head(&anim->node);
     anim->widget = widget;
@@ -31,8 +28,6 @@ void sgc_animation_init(sgc_animation_t *anim, sgc_widget_t *widget,
 void sgc_animation_play(sgc_display_t *disp, sgc_animation_t *anim,
                         uint16_t duration, uint16_t delay, sgc_int_t start,
                         sgc_int_t end, uint8_t repeat) {
-    sgc_check_param(disp);
-    sgc_check_param(anim);
     anim->duration = duration;
     anim->remaind = duration;
     anim->delay = delay;

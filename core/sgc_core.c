@@ -109,7 +109,6 @@ static void sgc_invalidate_root(sgc_display_t *disp) {
 
 void sgc_invalidate_area(sgc_display_t *disp, sgc_int_t left, sgc_int_t top,
                          sgc_int_t right, sgc_int_t bottom) {
-    sgc_check_param(disp);
     sgc_dirty_t *dirty = &disp->dirty;
     sgc_area_t area;
     sgc_rect2area(&disp->root.rect, &area);
@@ -131,7 +130,6 @@ void sgc_invalidate_area(sgc_display_t *disp, sgc_int_t left, sgc_int_t top,
 }
 
 int sgc_invalidate_widget(sgc_display_t *disp, sgc_widget_t *widget) {
-    sgc_check_param(disp);
     if (!widget)
         return -1;
     sgc_area_t area = {0};
@@ -142,7 +140,6 @@ int sgc_invalidate_widget(sgc_display_t *disp, sgc_widget_t *widget) {
 }
 
 void sgc_invalidate_display(sgc_display_t *disp) {
-    sgc_check_param(disp);
     sgc_invalidate_root(disp);
 }
 
@@ -216,7 +213,6 @@ static int sgc_draw_dirty(sgc_display_t *disp, sgc_widget_t *invalidate_widget,
 }
 
 int sgc_draw(sgc_display_t *disp, sgc_area_t *flush_area, uint16_t elapsed) {
-    sgc_check_param(disp);
     sgc_dirty_t *dirty = &disp->dirty;
     if (dirty->state == SGC_STATE_DIRTY_IDLE) {
         sgc_animation_process(disp, elapsed);
@@ -265,17 +261,14 @@ int sgc_draw(sgc_display_t *disp, sgc_area_t *flush_area, uint16_t elapsed) {
 
 int sgc_set_clip_area(sgc_display_t *disp, sgc_int_t left, sgc_int_t top,
                       sgc_int_t right, sgc_int_t bottom) {
-    sgc_check_param(disp);
     disp->clip_area = disp->widget_bounds;
     return sgc_area_set_intersect(&disp->clip_area, left, top, right, bottom);
 }
 
 void sgc_restore_clip_area(sgc_display_t *disp) {
-    sgc_check_param(disp);
     disp->clip_area = disp->widget_bounds;
 }
 
 void sgc_set_invalidate_full_screen(sgc_display_t *disp, uint8_t enable) {
-    sgc_check_param(disp);
     disp->dirty.flag_full = enable;
 }

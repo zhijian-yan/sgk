@@ -7,8 +7,6 @@
 void sgc_draw_bitmap_1bpp(sgc_display_t *disp, sgc_int_t x, sgc_int_t y,
                           sgc_int_t w, sgc_int_t h, const uint8_t *bitmap,
                           sgc_color_t color) {
-    sgc_check_param(disp);
-    sgc_check_param(bitmap);
     sgc_normalize_rect(&x, &y, &w, &h);
     sgc_logical_offset(x, y);
     sgc_rect_t bmp = {x, y, w, h};
@@ -30,8 +28,6 @@ void sgc_draw_bitmap_1bpp(sgc_display_t *disp, sgc_int_t x, sgc_int_t y,
 
 void sgc_draw_bitmap(sgc_display_t *disp, sgc_int_t x, sgc_int_t y, sgc_int_t w,
                      sgc_int_t h, const uint8_t *bitmap) {
-    sgc_check_param(disp);
-    sgc_check_param(bitmap);
     sgc_normalize_rect(&x, &y, &w, &h);
     sgc_logical_offset(x, y);
     sgc_rect_t bmp = {x, y, w, h};

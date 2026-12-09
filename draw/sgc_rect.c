@@ -15,7 +15,6 @@ void sgc_draw_filled_circle_section(sgc_display_t *disp, sgc_int_t xc,
 
 void sgc_draw_rect(sgc_display_t *disp, sgc_int_t x, sgc_int_t y, sgc_int_t w,
                    sgc_int_t h, int is_filled, sgc_color_t color) {
-    sgc_check_param(disp);
     sgc_normalize_rect(&x, &y, &w, &h);
     if (is_filled != 0 || h < 2 || w < 2) {
         sgc_logical_offset(x, y);
@@ -34,7 +33,6 @@ void sgc_draw_rect(sgc_display_t *disp, sgc_int_t x, sgc_int_t y, sgc_int_t w,
 void sgc_draw_round_rect(sgc_display_t *disp, sgc_int_t x, sgc_int_t y,
                          sgc_int_t w, sgc_int_t h, sgc_int_t r, int is_filled,
                          sgc_color_t color) {
-    sgc_check_param(disp);
     sgc_normalize_rect(&x, &y, &w, &h);
     if (r == 0 || w <= 2 || h <= 2) {
         sgc_draw_rect(disp, x, y, w, h, is_filled, color);

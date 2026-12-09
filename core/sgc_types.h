@@ -4,7 +4,6 @@
 #ifndef SGC_TYPES_H
 #define SGC_TYPES_H
 
-#include <assert.h>
 #include <stdint.h>
 #include <string.h>
 
@@ -14,8 +13,6 @@ extern "C" {
 
 typedef int16_t sgc_int_t;
 typedef uint32_t sgc_color_t;
-
-#define sgc_check_param(param) assert((param) != 0)
 
 #define sgc_flag_get(type, param, shift, flag) \
     ((param) & (type)((type)1U << ((flag) + (shift))))

@@ -10,8 +10,6 @@ static int sgc_set_pixel_format(sgc_display_t *disp, size_t buffer_size,
                                 sgc_pixel_format_t pixel_format);
 
 int sgc_display_init(sgc_display_t *disp, const sgc_display_config_t *config) {
-    sgc_check_param(disp);
-    sgc_check_param(config);
     if (!config->framebuffer || !config->buffer_size)
         return -1;
     if (!config->hor_res || !config->ver_res)
@@ -88,13 +86,11 @@ static int sgc_set_pixel_format(sgc_display_t *disp, size_t buffer_size,
 }
 
 void sgc_clear_framebuffer(sgc_display_t *disp, uint8_t value) {
-    sgc_check_param(disp);
     memset(disp->fb.buffer, value, disp->fb.buffer_size);
 }
 
 void sgc_clear_rect(sgc_display_t *disp, sgc_int_t x, sgc_int_t y, sgc_int_t w,
                     sgc_int_t h, uint8_t value) {
-    sgc_check_param(disp);
     sgc_normalize_rect(&x, &y, &w, &h);
     sgc_logical_offset(x, y);
     if (sgc_clip_rect(&disp->clip_area, &x, &y, &w, &h))
@@ -117,23 +113,17 @@ void sgc_clear_rect(sgc_display_t *disp, sgc_int_t x, sgc_int_t y, sgc_int_t w,
 
 void sgc_clear_widget(sgc_display_t *disp, const sgc_widget_t *widget,
                       uint8_t value) {
-    sgc_check_param(disp);
-    sgc_check_param(widget);
     sgc_clear_rect(disp, 0, 0, widget->rect.w, widget->rect.h, value);
 }
 
 void sgc_set_framebuffer(sgc_display_t *disp, void *buffer) {
-    sgc_check_param(disp);
-    sgc_check_param(buffer);
     disp->fb.buffer = buffer;
 }
 
 uint16_t sgc_get_frame_count(sgc_display_t *disp) {
-    sgc_check_param(disp);
     return disp->frame_count;
 }
 
 void sgc_reset_frame_count(sgc_display_t *disp) {
-    sgc_check_param(disp);
     disp->frame_count = 0;
 }
