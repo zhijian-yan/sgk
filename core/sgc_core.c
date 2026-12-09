@@ -18,9 +18,6 @@
 #define SGC_DIRTY_FLAG_SHIFT       0
 #define SGC_DIRTY_FLAG_MASK        0x03U
 
-void sgc_animation_apply(sgc_display_t *disp, sgc_animation_t *anim,
-                         uint16_t elapsed);
-
 static inline void sgc_area_get_intersect(sgc_area_t *area, sgc_int_t left,
                                           sgc_int_t top, sgc_int_t right,
                                           sgc_int_t bottom) {
