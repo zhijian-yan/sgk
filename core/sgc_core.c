@@ -7,16 +7,10 @@
 #include "sgc_list.h"
 #include "sgc_port.h"
 
-#define SGC_STATE_SLICE_PREPARE    0
-#define SGC_STATE_SLICE_RUNNING    1
-
-#define SGC_STATE_DIRTY_IDLE       0
-#define SGC_STATE_DIRTY_FLUSHING   1
-
-#define SGC_FLAG_DIRTY_FULL        0
-#define SGC_FLAG_DIRTY_FULL_SCREEN 1
-#define SGC_DIRTY_FLAG_SHIFT       0
-#define SGC_DIRTY_FLAG_MASK        0x03U
+#define SGC_STATE_SLICE_PREPARE  0
+#define SGC_STATE_SLICE_RUNNING  1
+#define SGC_STATE_DIRTY_IDLE     0
+#define SGC_STATE_DIRTY_FLUSHING 1
 
 static inline void sgc_area_get_intersect(sgc_area_t *area, sgc_int_t left,
                                           sgc_int_t top, sgc_int_t right,
