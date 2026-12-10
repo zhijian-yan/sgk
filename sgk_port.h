@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2025-2026 Zhijian Yan
 
-#ifndef SGC_PORT_H
-#define SGC_PORT_H
+#ifndef SGK_PORT_H
+#define SGK_PORT_H
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-static inline int sgc_lock(void) {
+static inline int sgk_lock(void) {
     return 0;
 }
 
-static inline void sgc_unlock(int sgc_lock_state) {
-    (void)sgc_lock_state;
+static inline void sgk_unlock(int sgk_lock_state) {
+    (void)sgk_lock_state;
 }
 
 #ifdef __cplusplus

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2025-2026 Zhijian Yan
 
-#include "sgc_color.h"
+#include "sgk_color.h"
 
-void sgc_color_hsv2rgb(uint16_t h, uint8_t s, uint8_t v, uint8_t *r, uint8_t *g,
+void sgk_color_hsv2rgb(uint16_t h, uint8_t s, uint8_t v, uint8_t *r, uint8_t *g,
                        uint8_t *b) {
     uint8_t sv_r8, i, f, p, q, t;
     if (s == 0) {
@@ -51,7 +51,7 @@ void sgc_color_hsv2rgb(uint16_t h, uint8_t s, uint8_t v, uint8_t *r, uint8_t *g,
     }
 }
 
-void sgc_color_rgb2hsv(uint8_t r, uint8_t g, uint8_t b, uint16_t *h, uint8_t *s,
+void sgk_color_rgb2hsv(uint8_t r, uint8_t g, uint8_t b, uint16_t *h, uint8_t *s,
                        uint8_t *v) {
     uint8_t max, min, delta;
     max = r > g ? (r > b ? r : b) : (g > b ? g : b);
